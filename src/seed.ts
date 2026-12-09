@@ -81,7 +81,7 @@ try {
       data: {
         title: project.title,
         slug: project.slug,
-        order: project.id,
+        order: Number(project.id),
         type: project.type,
         role: project.role,
         description: project.description,
