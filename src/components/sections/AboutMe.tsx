@@ -5,20 +5,17 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import ScrollWordReveal from '@/components/ui/ScrollWordReveal';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
 import FlowField from '@/components/canvas/FlowField';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 
 const About = () => {
+  const { settings } = usePortfolioContent();
   const headingWords = [
     { t: 'WHO' },
     { t: 'am', serif: true },
     { t: 'i?' },
   ];
-  const descriptionText =
-    "I am a software engineer and a product developer driven by a passion for building clean, intuitive, and reliable digital experiences that connect with users.";
-  const aboutMeText = `I build web applications that bridge thoughtful frontend interfaces with robust backend systems. To me, software is more than code on a screen; it is about making technology feel effortless and genuinely useful to real people.
-
-My journey began with a simple curiosity for how things work under the hood. Over time, that curiosity evolved into a genuine passion for fluid interface animations, reliable backend architecture, and building user journeys that feel effortless and alive.
-
-Whether I am polishing micro-interactions or engineering full-stack systems, my core focus remains unchanged: creating software that brings people joy, solves real problems, and leaves a lasting positive impact.`;
+  const descriptionText = settings.about.summary;
+  const aboutParagraphs = settings.about.paragraphs;
   
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -93,7 +90,7 @@ Whether I am polishing micro-interactions or engineering full-stack systems, my 
                 (About Me)
               </span>
               <div className="space-y-6">
-                {aboutMeText.split('\n\n').map((p, i) => (
+                {aboutParagraphs.map((p, i) => (
                   <ScrollWordReveal
                     key={i}
                     text={p}

@@ -7,7 +7,7 @@ import { useTransitionState } from 'next-transition-router';
 import { useLenis } from '@/components/providers/SmoothScrollProvider';
 import AnimatedLink from '@/components/ui/AnimateLink';
 import { useHandleLinkClick } from '@/lib/navigation';
-import { site, socials } from '@/lib/site';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 import Link from 'next/link';
 import Lenis from 'lenis';
 import { Copyright } from 'lucide-react';
@@ -246,6 +246,7 @@ interface FullscreenMenuProps {
 }
 
 const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ onClose, handleLinkClick, links }) => {
+  const { settings } = usePortfolioContent();
   const magnetRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -351,17 +352,17 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ onClose, handleLinkClic
               <p className="text-gray-mid font-mono text-xs uppercase tracking-widest mb-1.5">Get in Touch</p>
               <Magnetic strength={0.3}>
                 <a
-                  href={`mailto:${site.email}`}
+                  href={`mailto:${settings.email}`}
                   className="group relative inline-block text-muted hover:text-white text-xs sm:text-sm transition-colors duration-300 py-0.5"
                 >
-                  <span>{site.email}</span>
+                  <span>{settings.email}</span>
                   <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-accent origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out pointer-events-none block" />
                 </a>
               </Magnetic>
             </div>
 
             <div className="flex gap-4 md:gap-6 justify-start flex-wrap">
-              {[socials.github, socials.source, socials.linkedin].map((s) => (
+              {settings.socials.filter((social) => social.showInMenu).map((s) => (
                 <Magnetic key={s.label} strength={0.3}>
                   <a
                     href={s.href}
@@ -388,6 +389,7 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ hamburgerOnly = false }) => {
+  const { settings } = usePortfolioContent();
   const navRef = useRef<HTMLDivElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLDivElement>(null);
@@ -557,13 +559,7 @@ const Navbar: React.FC<NavbarProps> = ({ hamburgerOnly = false }) => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const handleLinkClick = useHandleLinkClick(setIsMenuOpen);
 
-  const links = [
-    { name: 'Home', href: '/#top', menuOnly: true },
-    { name: 'About', href: '/#about' },
-    { name: 'Services', href: '/#services' },
-    { name: 'Work', href: '/#projects' },
-    { name: 'Contact', href: '/#contact' },
-  ];
+  const links = settings.navigation;
 
   const navStyle: React.CSSProperties = {
     opacity: isTransitioning ? 0 : 1,

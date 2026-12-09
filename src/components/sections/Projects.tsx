@@ -6,8 +6,8 @@ import { Link } from 'next-transition-router';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useRouter } from 'next/navigation';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
-import { getAllProjects } from '@/lib/projects';
-import { Project } from '@/lib/projects';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
+import type { Project } from '@/lib/projects';
 
 const useHoverPreview = () => {
   const floatingRef = useRef<HTMLDivElement | null>(null);
@@ -249,6 +249,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
                   src={project.hoverImage || project.images[0]}
                   alt={project.title}
                   fill
+                  unoptimized
                   sizes="(max-width: 767px) calc(100vw - 32px)"
                   priority={index < 2}
                   className="mc-img object-cover object-top"
@@ -324,8 +325,8 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
 }
 
 export default function ProjectsPage() {
+  const { projects } = usePortfolioContent();
   const router = useRouter();
-  const projects = getAllProjects();
   const isLoading = false;
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderReelRef = useRef<HTMLDivElement>(null);
@@ -335,11 +336,11 @@ export default function ProjectsPage() {
     useHoverPreview();
 
   useEffect(() => {
-    getAllProjects().slice(0, 4).forEach((project) => {
+    projects.slice(0, 4).forEach((project) => {
       const img = new window.Image();
       img.src = project.hoverImage || project.images[0];
     });
-  }, []);
+  }, [projects]);
 
   useGSAP(
     () => {
@@ -619,6 +620,7 @@ export default function ProjectsPage() {
                     src={imgUrl}
                     alt={project.title}
                     fill
+                    unoptimized
                     sizes="460px"
                     priority={idx < 2}
                     className="object-cover object-top"

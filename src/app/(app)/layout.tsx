@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Olasubomi Olubisi. All rights reserved.
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  * Project: Portfolio
- * Author: Olasubomi Olubisi (aitezazdev)
+ * Author: Olasubomi Olubisi (firstaxel)
  * Website: https://olasubomi.is-a.dev
  */
 
@@ -13,6 +13,10 @@ import ClientLayout from './ClientLayout';
 import { siteMetadata } from '@/lib/metadata';
 import { Analytics } from '@vercel/analytics/react';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import type { Metadata } from 'next';
+import { getPortfolioContent } from '@/lib/portfolio-data';
+
+export const dynamic = 'force-dynamic';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -40,7 +44,29 @@ const instrumentSerif = Instrument_Serif({
   preload: true,
   display: 'swap',
 });
-export const metadata = siteMetadata;
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getPortfolioContent();
+  return {
+    ...siteMetadata,
+    title: { default: `${settings.name} - Full Stack Developer`, template: `%s | ${settings.name}` },
+    description: settings.tagline,
+    authors: [{ name: settings.name }],
+    creator: settings.name,
+    metadataBase: new URL(settings.url),
+    openGraph: {
+      ...siteMetadata.openGraph,
+      title: `${settings.name} - Full Stack Developer`,
+      description: settings.tagline,
+      url: settings.url,
+      siteName: `${settings.name} Portfolio`,
+    },
+    twitter: {
+      ...siteMetadata.twitter,
+      title: `${settings.name} - Full Stack Developer`,
+      description: settings.tagline,
+    },
+  };
+}
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

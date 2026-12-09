@@ -5,52 +5,10 @@ import Image from 'next/image';
 import { gsap, useGSAP } from '@/lib/gsap';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
 import ScrollWordReveal from '@/components/ui/ScrollWordReveal';
-
-const STACK_SECTIONS = [
-  {
-    id: 'frontend',
-    title: 'FRONTEND',
-    technologies: [
-      { name: 'JavaScript', icon: '/Services/js.png' },
-      { name: 'React', icon: '/Services/react.png' },
-      { name: 'Next.js', icon: '/Services/next.webp' },
-      { name: 'Tailwind CSS', icon: '/Services/tailwind.png' },
-      { name: 'Bootstrap', icon: '/Services/bootstrap.svg' },
-      { name: 'Redux', icon: '/Services/redux.png' },
-      { name: 'GSAP', icon: '/Services/gsap.png' },
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'BACKEND',
-    technologies: [
-      { name: 'Node.js', icon: '/Services/node.png' },
-      { name: 'Express.js', icon: '/Services/express.png' },
-      { name: 'Firebase', icon: '/Services/firebase.svg' },
-    ],
-  },
-  {
-    id: 'database',
-    title: 'DATABASE',
-    technologies: [
-      { name: 'MongoDB', icon: '/Services/mongodb.svg' },
-      { name: 'MySQL', icon: '/Services/mysql.svg' },
-    ],
-  },
-  {
-    id: 'tools',
-    title: 'TOOLS',
-    technologies: [
-      { name: 'Git', icon: '/Services/git.png' },
-      { name: 'AWS', icon: '/Services/aws.webp' },
-      { name: 'Docker', icon: '/Services/docker.svg' },
-      { name: 'Postman', icon: '/Services/postman-icon.svg' },
-      { name: 'Figma', icon: '/Services/figma.png' },
-    ],
-  },
-];
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 
 const TechStack = () => {
+  const { settings } = usePortfolioContent();
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
@@ -59,8 +17,8 @@ const TechStack = () => {
     { t: 'TECH' },
     { t: 'stack', serif: true },
   ];
-  const descriptionText =
-    'A selection of technologies I use to design, build, and deploy full-stack web applications.';
+  const descriptionText = settings.techStack.description;
+  const stackSections = settings.techStack.categories;
 
   useGSAP(
     () => {
@@ -131,9 +89,9 @@ const TechStack = () => {
         </div>
 
         <div className="space-y-24">
-          {STACK_SECTIONS.map((stack, index) => (
+          {stackSections.map((stack, index) => (
             <div
-              key={stack.id}
+              key={stack.title}
               ref={(el) => { sectionRefs.current[index] = el; }}
               className="flex flex-col md:flex-row md:items-start md:justify-between gap-4"
             >
@@ -158,6 +116,7 @@ const TechStack = () => {
                         alt={tech.name}
                         width={40}
                         height={40}
+                        unoptimized
                         className="w-full h-full object-contain"
                       />
                     </div>

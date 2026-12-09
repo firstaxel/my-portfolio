@@ -45,3 +45,11 @@ next-env.d.ts
 .claude/
 messages.txt
 
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example

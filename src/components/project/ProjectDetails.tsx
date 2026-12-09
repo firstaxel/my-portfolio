@@ -9,14 +9,16 @@ import AnimatedButton from '@/components/ui/AnimatedButton';
 import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 import { EASE } from '@/lib/motion';
 import { FaArrowUp, FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
-import { Project } from '@/lib/projects';
-import { getAdjacentProjects } from '@/lib/projects';
-import { site } from '@/lib/site';
+import type { Project } from '@/lib/projects';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 
 export default function ProjectDetails({ project }: { project: Project }) {
+  const { projects, settings } = usePortfolioContent();
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const { prev, next } = getAdjacentProjects(project.slug);
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const prev = index >= 0 ? projects[(index - 1 + projects.length) % projects.length] : undefined;
+  const next = index >= 0 ? projects[(index + 1) % projects.length] : undefined;
 
   useGSAP(
     () => {
@@ -260,6 +262,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
                         src={img}
                         alt={`${project.title} screenshot ${i + 1}`}
                         fill
+                        unoptimized
                         sizes="(max-width: 768px) 100vw, 1100px"
                         priority={i === 0}
                         className="object-cover object-top"
@@ -336,10 +339,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
               className="text-muted text-lg justify-center mb-1"
             />
             <a
-              href={`mailto:${site.email}`}
+              href={`mailto:${settings.email}`}
               className="text-xl font-semibold text-[#bab6b3] hover:text-[#d4d2d0] transition"
             >
-              {site.email}
+              {settings.email}
             </a>
           </div>
           <button

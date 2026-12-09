@@ -6,10 +6,11 @@ import Magnetic from '@/components/ui/Magnetic';
 import { FaArrowUp } from 'react-icons/fa';
 import { useHandleLinkClick } from '@/lib/navigation';
 import { useLenis } from '@/components/providers/SmoothScrollProvider';
-import { site, socialList } from '@/lib/site';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 import Lenis from 'lenis';
 
 const Footer = () => {
+  const { settings } = usePortfolioContent();
   const [currentTime, setCurrentTime] = useState('');
   const [isMounted, setIsMounted] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -23,7 +24,7 @@ const Footer = () => {
     const updateTime = () => {
       const now = new Date();
       const timeString = now.toLocaleTimeString('en-US', {
-        hour: '2-digit', minute: '2-digit', hour12: true, timeZone: site.timeZone,
+        hour: '2-digit', minute: '2-digit', hour12: true, timeZone: settings.timeZone,
       });
       setCurrentTime(timeString);
     };
@@ -46,15 +47,10 @@ const Footer = () => {
       observer.disconnect();
       if (interval) clearInterval(interval);
     };
-  }, []);
+  }, [settings.timeZone]);
 
   const handleLinkClick = useHandleLinkClick();
-  const links = [
-    { name: 'About', href: '/#about' },
-    { name: 'Services', href: '/#services' },
-    { name: 'Work', href: '/#projects' },
-    { name: 'Contact', href: '/#contact' },
-  ];
+  const links = settings.navigation.filter((link) => !link.menuOnly);
 
   const scrollToTop = () => {
     if (lenis) {
@@ -94,7 +90,7 @@ const Footer = () => {
               Socials
             </h3>
             <ul className="flex flex-col gap-3 sm:gap-4 text-gray-soft text-xs sm:text-sm font-sans font-medium uppercase tracking-wide">
-              {socialList.map((s) => (
+              {settings.socials.map((s) => (
                 <AnimatedLink key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer">
                     {s.label}
@@ -109,7 +105,7 @@ const Footer = () => {
               Local Time
             </h3>
             <p className="text-gray-soft text-sm sm:text-base font-sans font-medium tracking-wide">
-              {isMounted && currentTime ? `${currentTime} ${site.timeZoneLabel}` : 'Loading local time...'}
+              {isMounted && currentTime ? `${currentTime} ${settings.timeZoneLabel}` : 'Loading local time...'}
             </p>
           </div>
         </div>

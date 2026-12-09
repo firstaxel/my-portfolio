@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Olasubomi Olubisi. All rights reserved.
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  * Project: Portfolio
- * Author: Olasubomi Olubisi (aitezazdev)
+ * Author: Olasubomi Olubisi (firstaxel)
  * Website: https://olasubomi.is-a.dev
  */
 
@@ -20,7 +20,7 @@ import Contact from '@/components/sections/Contact';
 import Footer from '@/components/shared/Footer';
 import Navbar from '@/components/shared/Navbar';
 import { scrollToSection } from '@/lib/navigation';
-export default function Home() {
+export default function HomePageClient() {
   const homeRef = useRef<HTMLDivElement>(null);
   const reuniteRef = useRef<HTMLDivElement>(null);
   const techStackRef = useRef<HTMLDivElement>(null);

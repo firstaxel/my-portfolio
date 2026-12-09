@@ -4,7 +4,7 @@ export interface ProjectStat {
 }
 
 export interface Project {
-  id: number;
+  id: number | string;
   slug: string;
   title: string;
   type: string;
@@ -23,7 +23,7 @@ export interface Project {
   liveUrl: string;
 }
 
-const projects: Project[] = [
+export const seedProjects: Project[] = [
   {
     id: 1,
     slug: 'c-study',
@@ -104,8 +104,8 @@ const projects: Project[] = [
       '/Projects/HMS/hospital-8.webp',
     ],
     hoverImage: '/Projects/HMS/hospital-1.webp',
-    github: 'https://github.com/aitezazdev/Hospital-Mangment-System',
-    liveUrl: 'https://aitezazdev-medicore.vercel.app/',
+    github: 'https://github.com/firstaxel/Hospital-Mangment-System',
+    liveUrl: 'https://firstaxel-medicore.vercel.app/',
   },
   {
     id: 3,
@@ -145,8 +145,8 @@ const projects: Project[] = [
       '/Projects/ecommerce/6.webp',
     ],
     hoverImage: '/Projects/ecommerce/1.webp',
-    github: 'https://github.com/aitezazdev/Next.js-Ecommerce',
-    liveUrl: 'https://aitezazdev-ecommerce.vercel.app/',
+    github: 'https://github.com/firstaxel/Next.js-Ecommerce',
+    liveUrl: 'https://firstaxel-ecommerce.vercel.app/',
   },
   {
     id: 4,
@@ -186,8 +186,8 @@ const projects: Project[] = [
       '/Projects/financeTracker/6.webp',
     ],
     hoverImage: '/Projects/financeTracker/1.webp',
-    github: 'https://github.com/aitezazdev/Finance-Tracker-Mern',
-    liveUrl: 'https://aitezazdev-finance-tracker.vercel.app/',
+    github: 'https://github.com/firstaxel/Finance-Tracker-Mern',
+    liveUrl: 'https://firstaxel-finance-tracker.vercel.app/',
   },
   {
     id: 5,
@@ -229,21 +229,7 @@ const projects: Project[] = [
       '/Projects/blogsite/6.webp',
     ],
     hoverImage: '/Projects/blogsite/1.webp',
-    github: 'https://github.com/aitezazdev/Blog-App-Mern',
-    liveUrl: 'https://aitezazdev-blog-app.vercel.app/',
+    github: 'https://github.com/firstaxel/Blog-App-Mern',
+    liveUrl: 'https://firstaxel-blog-app.vercel.app/',
   },
 ];
-export function getAllProjects(): Project[] {
-  return projects;
-}
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
-}
-export function getAdjacentProjects(slug: string): { prev?: Project; next?: Project } {
-  const idx = projects.findIndex((p) => p.slug === slug);
-  if (idx === -1) return {};
-  return {
-    prev: projects[(idx - 1 + projects.length) % projects.length],
-    next: projects[(idx + 1) % projects.length],
-  };
-}

@@ -6,7 +6,7 @@ export const siteMetadata: Metadata = {
     template: '%s | Olasubomi Olubisi',
   },
   description:
-    'Web developer specializing in React, Next.js, and MERN Stack development. Building fast, scalable, and user-focused web applications.',
+    'Web developer specializing in React, Next.js, and Full Stack development. Building fast, scalable, and user-focused web applications.',
   keywords: [
     'Olasubomi Olubisi',
     'Web Developer',

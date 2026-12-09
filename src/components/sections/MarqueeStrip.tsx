@@ -4,12 +4,14 @@ import React, { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { hasFinePointer } from '@/lib/pointer';
 import { useReducedMotion } from '@/lib/useReducedMotion';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 
 export default function MarqueeStrip() {
+  const { settings } = usePortfolioContent();
   const track1Ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  const items = ['Available for Work', 'Open to Opportunities', "Let's Build", 'MERN Stack'];
+  const items = settings.marqueeItems;
 
   useEffect(() => {
     if (reduced) return;

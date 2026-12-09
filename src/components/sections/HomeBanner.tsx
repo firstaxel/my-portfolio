@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import AnimatedButton from '@/components/ui/AnimatedButton';
 import Magnetic from '@/components/ui/Magnetic';
 import { EASE } from '@/lib/motion';
-import { site } from '@/lib/site';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 const AmbientGeometry = dynamic(() => import('@/components/canvas/AmbientGeometry'), {
@@ -14,7 +14,8 @@ const AmbientGeometry = dynamic(() => import('@/components/canvas/AmbientGeometr
 });
 
 const RoleTicker = () => {
-  const roles = site.roles;
+  const { settings } = usePortfolioContent();
+  const roles = settings.roles.length ? settings.roles : ['Full Stack Developer'];
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -92,6 +93,7 @@ const StampBadge = ({ onClick }: { onClick: () => void }) => (
 );
 
 const HomeBanner = () => {
+  const { settings } = usePortfolioContent();
   const nameRef = useRef<HTMLHeadingElement>(null);
   const paragraphRef = useRef<HTMLParagraphElement>(null);
   const tickerRef = useRef<HTMLDivElement>(null);
@@ -272,7 +274,7 @@ const HomeBanner = () => {
         <div className="relative text-center">
           <h1
             ref={nameRef}
-            aria-label={site.name}
+            aria-label={settings.name}
             className="select-none leading-none cursor-default mb-4 sm:mb-6 md:mb-4"
           >
             <span aria-hidden="true" className="block">
@@ -280,13 +282,13 @@ const HomeBanner = () => {
                 data-hero-line
                 className="block font-display font-black uppercase text-hero tracking-tight whitespace-nowrap"
               >
-                {site.firstName || 'OLASUBOMI'}
+                {settings.firstName || 'OLASUBOMI'}
               </span>
               <span
                 data-hero-line
                 className="serif-accent block text-hero-sm leading-[0.85] md:ml-[5vw] lg:ml-[6vw] whitespace-nowrap"
               >
-                {site.lastName?.toLowerCase() || 'olubisi'}
+                {settings.lastName?.toLowerCase() || 'olubisi'}
               </span>
             </span>
           </h1>

@@ -1,5 +1,40 @@
 allowBuilds:
-  unrs-resolver: false
+  unrs-resolver: true
+  esbuild: true
+  sharp: true
+  workerd: true
+  bufferutil: true
 minimumReleaseAgeExclude:
   - '@types/node@26.4.1'
   - nodemailer@9.1.1
+  - eslint-plugin-jsdoc@65.7.5
+  - framer-motion@15.0.2
+  - lefthook-android-arm64@2.3.2
+  - lefthook-darwin-arm64@2.3.2
+  - lefthook-darwin-x64@2.3.2
+  - lefthook-freebsd-arm64@2.3.2
+  - lefthook-freebsd-x64@2.3.2
+  - lefthook-linux-arm64@2.3.2
+  - lefthook-linux-x64@2.3.2
+  - lefthook-openbsd-arm64@2.3.2
+  - lefthook-openbsd-x64@2.3.2
+  - lefthook-windows-arm64@2.3.2
+  - lefthook-windows-x64@2.3.2
+  - lefthook@2.3.2
+  - lucide-react@1.89.0
+  - motion-dom@15.0.2
+permissions:
+  lefthook:
+    build: true
+  payload:
+    skills: true
+  ultracite:
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal portfolio of [**Olasubomi Olubisi**](https://github.com/aitezazdev). Built with Next.js 15, GSAP, and Lenis, it features scroll-driven animations, animated page transitions, smooth scrolling, and a working contact form.
+The personal portfolio of [**Olasubomi Olubisi**](https://github.com/firstaxel). Built with Next.js 15, GSAP, and Lenis, it features scroll-driven animations, animated page transitions, smooth scrolling, and a working contact form.
 
 **Live Site:** [olasubomi.is-a.dev](https://olasubomi.is-a.dev)
 
@@ -20,7 +20,7 @@ The personal portfolio of [**Olasubomi Olubisi**](https://github.com/aitezazdev)
 **Prerequisites:** Node.js 18+ and npm.
 
 ```bash
-git clone https://github.com/aitezazdev/Portfolio.git
+git clone https://github.com/firstaxel/Portfolio.git
 cd Portfolio
 npm install
 ```
@@ -30,7 +30,19 @@ Create a `.env.local` file in the root:
 ```env
 GMAIL_APP_PASSWORD=your_gmail_app_password
 NEXT_PUBLIC_GA_ID=your_google_analytics_id
+DATABASE_URL=postgres://user:password@host:5432/database
+PAYLOAD_SECRET=replace_with_a_long_random_secret
 ```
+
+The portfolio uses Payload CMS for its editable content. Start the app and open `/admin` to create the first administrator. Import the existing portfolio content into the database with:
+
+```bash
+npm run payload:seed
+```
+
+This command is safe to rerun: it fills missing starter content and leaves existing settings and projects unchanged. Then edit the **Portfolio Settings** global and **Projects** collection in `/admin`; public pages show published project content. Generate Payload types with `npm run payload:types`.
+
+Project and tech stack images can be selected from Payload's Media collection. Existing `/public` image paths remain available in each image URL field.
 
 Start the development server:
 

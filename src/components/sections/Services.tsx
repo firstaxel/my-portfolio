@@ -4,8 +4,10 @@ import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
 import ScrollWordReveal from '@/components/ui/ScrollWordReveal';
+import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
 
 const Services = () => {
+  const { settings } = usePortfolioContent();
   const sectionRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -33,44 +35,8 @@ const Services = () => {
     { t: 'i', serif: true },
     { t: 'DO' },
   ];
-  const descriptionText =
-    "I specialize in building full-stack web applications that are fast, reliable, and user-friendly. With a solid foundation in both frontend and backend technologies, I help bring ideas to life whether it's for a business, a startup, or a product team.";
-
-  const services = [
-    {
-      id: '01',
-      title: 'Full Stack Development',
-      description:
-        'End-to-end development of modern web applications, covering everything from frontend interfaces to backend APIs. I build complete, maintainable, and scalable systems using the MERN stack and modern tooling.',
-      items: [
-        'MERN Stack (MongoDB, Express.js, React, Node.js)',
-        'REST APIs & Integration',
-        'Authentication & Authorization',
-      ],
-    },
-    {
-      id: '02',
-      title: 'Frontend Development',
-      description:
-        'Crafting responsive, accessible, and elegant interfaces that deliver exceptional user experiences. I focus on clarity, performance, and seamless interaction across devices.',
-      items: [
-        'React, Next.js, TailwindCSS, GSAP',
-        'Optimized Rendering & Animations',
-        'Figma to Code Implementation',
-      ],
-    },
-    {
-      id: '03',
-      title: 'Optimization & Performance',
-      description:
-        'Optimizing codebases, APIs, and assets for speed, scalability, and maintainability. I ensure your applications run efficiently with best practices in caching, SEO, and deployment.',
-      items: [
-        'Performance Tuning & Code Refactoring',
-        'SEO & Accessibility Optimization',
-        'Deployment (Vercel, AWS, Docker)',
-      ],
-    },
-  ];
+  const descriptionText = settings.services.description;
+  const services = settings.services.items;
 
   return (
     <section
@@ -103,7 +69,7 @@ const Services = () => {
         <div className="relative pb-8 md:pb-24">
           {services.map((service, index) => (
             <div
-              key={service.id}
+              key={service.title}
               ref={(el) => {
                 servicesRef.current[index] = el;
               }}
