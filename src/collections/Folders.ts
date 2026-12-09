@@ -1,7 +1,7 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig } from "payload";
 
 export const Folders: CollectionConfig = {
-  slug: 'folders',
+  slug: "folders",
   access: {
     read: ({ req }) => Boolean(req.user),
     create: ({ req }) => Boolean(req.user),
@@ -9,14 +9,14 @@ export const Folders: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
   admin: {
-    useAsTitle: 'name',
+    useAsTitle: "name",
   },
   folders: true,
   fields: [
     {
-      name: 'name',
-      type: 'text',
+      name: "name",
+      type: "text",
       required: true,
     },
   ],
-}
+};

@@ -1,10 +1,11 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { hasFinePointer } from '@/lib/pointer';
-import { useReducedMotion } from '@/lib/useReducedMotion';
-import { usePortfolioContent } from '@/components/providers/PortfolioContentProvider';
+import React, { useEffect, useRef } from "react";
+
+import { usePortfolioContent } from "@/components/providers/PortfolioContentProvider";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { hasFinePointer } from "@/lib/pointer";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export default function MarqueeStrip() {
   const { settings } = usePortfolioContent();
@@ -28,7 +29,7 @@ export default function MarqueeStrip() {
         halfWidth = totalWidth / 2;
       }
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     const finePointer = hasFinePointer();
 
@@ -51,7 +52,9 @@ export default function MarqueeStrip() {
         }
       }
 
-      const targetSkew = finePointer ? gsap.utils.clamp(-6, 6, currentVelocity * 0.45) : 0;
+      const targetSkew = finePointer
+        ? gsap.utils.clamp(-6, 6, currentVelocity * 0.45)
+        : 0;
       currentSkew += (targetSkew - currentSkew) * 0.1;
 
       if (track) {
@@ -95,8 +98,8 @@ export default function MarqueeStrip() {
             onScrollUpdate(velocity * 80);
           }
         };
-        lenis.on('scroll', handleLenis);
-        return () => lenis.off('scroll', handleLenis);
+        lenis.on("scroll", handleLenis);
+        return () => lenis.off("scroll", handleLenis);
       }
       return null;
     };
@@ -114,30 +117,30 @@ export default function MarqueeStrip() {
       if (cleanupLenis) cleanupLenis();
       trigger.kill();
       gsap.ticker.remove(onTick);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
       if (track) {
-        track.style.transform = '';
+        track.style.transform = "";
       }
     };
   }, [reduced]);
 
   return (
     <div
-      className="w-full relative z-20 overflow-hidden select-none border-t border-b border-border-dark"
-      style={{ willChange: 'transform' }}
+      className="border-border-dark relative z-20 w-full overflow-hidden border-t border-b select-none"
+      style={{ willChange: "transform" }}
       aria-hidden="true"
     >
-      <div className="overflow-hidden bg-cream py-3">
+      <div className="bg-cream overflow-hidden py-3">
         <div
           ref={track1Ref}
           className="inline-flex items-center gap-0 whitespace-nowrap"
-          style={{ willChange: 'transform' }}
+          style={{ willChange: "transform" }}
         >
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="inline-flex items-center gap-6 pr-6">
               {items.map((item, idx) => (
                 <React.Fragment key={idx}>
-                  <span className="font-mono text-[13px] uppercase tracking-[0.15em] text-warm font-medium">
+                  <span className="text-warm font-mono text-[13px] font-medium tracking-[0.15em] uppercase">
                     {item}
                   </span>
                   <span className="text-accent text-[10px]">◆</span>

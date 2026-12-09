@@ -1,7 +1,7 @@
 export const safeSessionStorage = {
   getItem(key: string): string | null {
     try {
-      if (typeof window !== 'undefined' && window.sessionStorage) {
+      if (typeof window !== "undefined" && window.sessionStorage) {
         return window.sessionStorage.getItem(key);
       }
     } catch (e) {
@@ -12,7 +12,7 @@ export const safeSessionStorage = {
 
   setItem(key: string, value: string): void {
     try {
-      if (typeof window !== 'undefined' && window.sessionStorage) {
+      if (typeof window !== "undefined" && window.sessionStorage) {
         window.sessionStorage.setItem(key, value);
       }
     } catch (e) {
@@ -22,7 +22,7 @@ export const safeSessionStorage = {
 
   removeItem(key: string): void {
     try {
-      if (typeof window !== 'undefined' && window.sessionStorage) {
+      if (typeof window !== "undefined" && window.sessionStorage) {
         window.sessionStorage.removeItem(key);
       }
     } catch (e) {

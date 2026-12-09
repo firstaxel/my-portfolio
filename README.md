@@ -52,14 +52,14 @@ npm run dev
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Create production build |
-| `npm run start` | Serve production build |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Run ESLint with auto-fix |
-| `npm run format` | Format code with Prettier |
+| Command            | Description               |
+| ------------------ | ------------------------- |
+| `npm run dev`      | Start development server  |
+| `npm run build`    | Create production build   |
+| `npm run start`    | Serve production build    |
+| `npm run lint`     | Run ESLint                |
+| `npm run lint:fix` | Run ESLint with auto-fix  |
+| `npm run format`   | Format code with Prettier |
 
 ## Project Structure
 

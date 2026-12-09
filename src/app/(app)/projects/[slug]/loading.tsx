@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 
 export default function ProjectLoading() {
   return (
-    <section className="min-h-screen bg-[#080807] text-white px-6 md:px-48 py-10 relative overflow-hidden select-none">
+    <section className="relative min-h-screen overflow-hidden bg-[#080807] px-6 py-10 text-white select-none md:px-48">
       <style>{`
         @keyframes shimmerGlow {
           0% { transform: translateX(-100%); }
@@ -39,21 +39,21 @@ export default function ProjectLoading() {
       `}</style>
 
       <div className="mb-12">
-        <div className="shimmer-box h-7 w-24 rounded-full flex items-center px-3">
-          <div className="h-2 w-12 bg-white/10 rounded" />
+        <div className="shimmer-box flex h-7 w-24 items-center rounded-full px-3">
+          <div className="h-2 w-12 rounded bg-white/10" />
         </div>
       </div>
 
-      <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="shimmer-box h-12 md:h-16 w-3/4 max-w-2xl rounded-2xl" />
+      <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="shimmer-box h-12 w-3/4 max-w-2xl rounded-2xl md:h-16" />
         <div className="flex gap-4">
-          <div className="shimmer-box w-12 h-12 md:w-14 md:h-14 rounded-full" />
-          <div className="shimmer-box w-12 h-12 md:w-14 md:h-14 rounded-full" />
+          <div className="shimmer-box h-12 w-12 rounded-full md:h-14 md:w-14" />
+          <div className="shimmer-box h-12 w-12 rounded-full md:h-14 md:w-14" />
         </div>
       </div>
 
       <div className="mb-8">
-        <div className="h-4 w-28 bg-[#1f1f1d] rounded mb-3 pulse-subtle" />
+        <div className="pulse-subtle mb-3 h-4 w-28 rounded bg-[#1f1f1d]" />
         <div className="flex flex-wrap gap-2">
           {[1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="shimmer-box h-7 w-24 rounded-full" />
@@ -62,18 +62,18 @@ export default function ProjectLoading() {
       </div>
 
       <div className="mb-12">
-        <div className="h-4 w-32 bg-[#1f1f1d] rounded mb-4 pulse-subtle" />
-        <div className="space-y-3 max-w-4xl">
+        <div className="pulse-subtle mb-4 h-4 w-32 rounded bg-[#1f1f1d]" />
+        <div className="max-w-4xl space-y-3">
           <div className="shimmer-box h-4 w-full rounded-md" />
           <div className="shimmer-box h-4 w-11/12 rounded-md" />
           <div className="shimmer-box h-4 w-4/5 rounded-md" />
         </div>
       </div>
 
-      <div className="flex flex-col gap-12 mb-16">
-        <div className="shimmer-box w-full aspect-[16/10] max-h-[750px] rounded-2xl flex flex-col items-center justify-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-[#C45D3E] pulse-subtle shadow-[0_0_12px_rgba(196,93,62,0.6)]" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
+      <div className="mb-16 flex flex-col gap-12">
+        <div className="shimmer-box flex aspect-[16/10] max-h-[750px] w-full flex-col items-center justify-center gap-3 rounded-2xl">
+          <div className="pulse-subtle h-3 w-3 rounded-full bg-[#C45D3E] shadow-[0_0_12px_rgba(196,93,62,0.6)]" />
+          <span className="font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
             Loading Project Media
           </span>
         </div>

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 interface NodeItem {
   x: number;
@@ -24,7 +24,7 @@ export default function AmbientGeometry() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let width = 0;
@@ -73,10 +73,16 @@ export default function AmbientGeometry() {
     };
 
     resizeCanvas();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (isMobile || !cachedRect || window.matchMedia('(pointer: coarse)').matches || !window.matchMedia('(hover: hover)').matches) return;
+      if (
+        isMobile ||
+        !cachedRect ||
+        window.matchMedia("(pointer: coarse)").matches ||
+        !window.matchMedia("(hover: hover)").matches
+      )
+        return;
       mouseRef.current = {
         x: e.clientX - cachedRect.left,
         y: e.clientY - cachedRect.top,
@@ -89,8 +95,8 @@ export default function AmbientGeometry() {
 
     const parentSection = containerRef.current?.parentElement;
     if (parentSection) {
-      parentSection.addEventListener('mousemove', handleMouseMove);
-      parentSection.addEventListener('mouseleave', handleMouseLeave);
+      parentSection.addEventListener("mousemove", handleMouseMove);
+      parentSection.addEventListener("mouseleave", handleMouseLeave);
     }
 
     const observer = new IntersectionObserver(
@@ -119,7 +125,7 @@ export default function AmbientGeometry() {
       const mouse = mouseRef.current;
 
       ctx.beginPath();
-      ctx.fillStyle = 'rgba(196, 93, 62, 0.18)';
+      ctx.fillStyle = "rgba(196, 93, 62, 0.18)";
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
         if (!isMobile && mouse.x > -9000) {
@@ -175,7 +181,7 @@ export default function AmbientGeometry() {
       ctx.fill();
 
       ctx.beginPath();
-      ctx.strokeStyle = 'rgba(196, 93, 62, 0.08)';
+      ctx.strokeStyle = "rgba(196, 93, 62, 0.08)";
       ctx.lineWidth = 0.5;
 
       for (let i = 0; i < nodes.length; i++) {
@@ -199,12 +205,12 @@ export default function AmbientGeometry() {
     animate();
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
       clearTimeout(resizeTimeout);
       observer.disconnect();
       if (parentSection) {
-        parentSection.removeEventListener('mousemove', handleMouseMove);
-        parentSection.removeEventListener('mouseleave', handleMouseLeave);
+        parentSection.removeEventListener("mousemove", handleMouseMove);
+        parentSection.removeEventListener("mouseleave", handleMouseLeave);
       }
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -213,15 +219,18 @@ export default function AmbientGeometry() {
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+    <div
+      ref={containerRef}
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+    >
       <canvas
         ref={canvasRef}
         style={{
-          position: 'absolute',
+          position: "absolute",
           inset: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
         }}
       />
     </div>

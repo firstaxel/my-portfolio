@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import { gsap, useGSAP } from '@/lib/gsap';
-import { useReducedMotion } from '@/lib/useReducedMotion';
+import React, { useRef } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 interface CurvedSectionDividerProps {
   className?: string;
@@ -13,9 +14,9 @@ interface CurvedSectionDividerProps {
 }
 
 export default function CurvedSectionDivider({
-  className = '',
-  curveColor = '#E8E4DE',
-  bottomColor = '#0F0E0C',
+  className = "",
+  curveColor = "#E8E4DE",
+  bottomColor = "#0F0E0C",
 }: CurvedSectionDividerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const curveRef = useRef<HTMLDivElement>(null);
@@ -29,11 +30,11 @@ export default function CurvedSectionDivider({
         { height: 150 },
         {
           height: 0,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
+            start: "top bottom",
+            end: "bottom top",
             scrub: true,
           },
         }
@@ -45,17 +46,17 @@ export default function CurvedSectionDivider({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden pointer-events-none z-20 ${className}`}
+      className={`pointer-events-none relative z-20 w-full overflow-hidden ${className}`}
       style={{ backgroundColor: bottomColor }}
       aria-hidden="true"
     >
       <div
         ref={curveRef}
-        className="w-[120%] -left-[10%] relative"
+        className="relative -left-[10%] w-[120%]"
         style={{
           height: reduced ? 64 : 150,
           backgroundColor: curveColor,
-          borderRadius: '0 0 50% 50%',
+          borderRadius: "0 0 50% 50%",
         }}
       />
     </div>

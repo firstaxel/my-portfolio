@@ -1,5 +1,6 @@
-import React from 'react';
-import Magnetic from '@/components/ui/Magnetic';
+import React from "react";
+
+import Magnetic from "@/components/ui/Magnetic";
 
 interface AnimatedLinkProps {
   children: React.ReactNode;
@@ -12,12 +13,20 @@ interface AnimatedLinkProps {
 const AnimatedLink: React.FC<AnimatedLinkProps> = ({
   children,
   onClick,
-  className = '',
+  className = "",
   magnetic = true,
   strength = 0.3,
 }) => {
-  if (React.isValidElement(children) && children.type === 'a') {
-    const { href, children: text, onClick: childOnClick, target, rel, className: childClassName, ...rest } = children.props as any;
+  if (React.isValidElement(children) && children.type === "a") {
+    const {
+      href,
+      children: text,
+      onClick: childOnClick,
+      target,
+      rel,
+      className: childClassName,
+      ...rest
+    } = children.props as any;
 
     const linkContent = (
       <a
@@ -25,20 +34,20 @@ const AnimatedLink: React.FC<AnimatedLinkProps> = ({
         onClick={childOnClick || onClick}
         target={target}
         rel={rel}
-        className={`${childClassName || ''} relative z-10 overflow-hidden h-6 group cursor-pointer inline-flex items-center`.trim()}
-        style={{ display: 'inline-flex', alignItems: 'center' }}
+        className={`${childClassName || ""} relative z-10 overflow-hidden h-6 group cursor-pointer inline-flex items-center`.trim()}
+        style={{ display: "inline-flex", alignItems: "center" }}
         {...rest}
       >
         <span
           className="block transition-transform duration-300 ease-in-out group-hover:-translate-y-full"
-          style={{ height: '100%', display: 'flex', alignItems: 'center' }}
+          style={{ height: "100%", display: "flex", alignItems: "center" }}
         >
           {text}
         </span>
         <span
           aria-hidden="true"
-          className="block absolute top-full left-0 transition-transform duration-500 ease-in-out group-hover:-translate-y-full pointer-events-none"
-          style={{ height: '100%', display: 'flex', alignItems: 'center' }}
+          className="pointer-events-none absolute top-full left-0 block transition-transform duration-500 ease-in-out group-hover:-translate-y-full"
+          style={{ height: "100%", display: "flex", alignItems: "center" }}
         >
           {text}
         </span>
@@ -48,9 +57,7 @@ const AnimatedLink: React.FC<AnimatedLinkProps> = ({
     return (
       <li className={`${className} list-none`}>
         {magnetic ? (
-          <Magnetic strength={strength}>
-            {linkContent}
-          </Magnetic>
+          <Magnetic strength={strength}>{linkContent}</Magnetic>
         ) : (
           linkContent
         )}
@@ -60,20 +67,20 @@ const AnimatedLink: React.FC<AnimatedLinkProps> = ({
 
   const spanContent = (
     <span
-      className="relative z-10 overflow-hidden h-6 group cursor-pointer inline-flex items-center"
+      className="group relative z-10 inline-flex h-6 cursor-pointer items-center overflow-hidden"
       onClick={onClick}
-      style={{ display: 'inline-flex', alignItems: 'center' }}
+      style={{ display: "inline-flex", alignItems: "center" }}
     >
       <span
         className="block transition-transform duration-300 ease-in-out group-hover:-translate-y-full"
-        style={{ height: '100%', display: 'flex', alignItems: 'center' }}
+        style={{ height: "100%", display: "flex", alignItems: "center" }}
       >
         {children}
       </span>
       <span
         aria-hidden="true"
-        className="block absolute top-full left-0 transition-transform duration-500 ease-in-out group-hover:-translate-y-full pointer-events-none"
-        style={{ height: '100%', display: 'flex', alignItems: 'center' }}
+        className="pointer-events-none absolute top-full left-0 block transition-transform duration-500 ease-in-out group-hover:-translate-y-full"
+        style={{ height: "100%", display: "flex", alignItems: "center" }}
       >
         {children}
       </span>
@@ -83,9 +90,7 @@ const AnimatedLink: React.FC<AnimatedLinkProps> = ({
   return (
     <li className={`${className} list-none`}>
       {magnetic ? (
-        <Magnetic strength={strength}>
-          {spanContent}
-        </Magnetic>
+        <Magnetic strength={strength}>{spanContent}</Magnetic>
       ) : (
         spanContent
       )}

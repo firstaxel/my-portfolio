@@ -7,48 +7,59 @@
  * Website: https://olasubomi.is-a.dev
  */
 
-import { Geist, Geist_Mono, Space_Grotesk, Instrument_Serif } from 'next/font/google';
-import './globals.css';
-import ClientLayout from './ClientLayout';
-import { siteMetadata } from '@/lib/metadata';
-import { Analytics } from '@vercel/analytics/react';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import type { Metadata } from 'next';
-import { getPortfolioContent } from '@/lib/portfolio-data';
+import { GoogleAnalytics } from "@next/third-parties/google";
 
-export const dynamic = 'force-dynamic';
+import "./globals.css";
+import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from "next";
+import {
+  Geist,
+  Geist_Mono,
+  Space_Grotesk,
+  Instrument_Serif,
+} from "next/font/google";
+
+import { siteMetadata } from "@/lib/metadata";
+import { getPortfolioContent } from "@/lib/portfolio-data";
+
+import ClientLayout from "./ClientLayout";
+
+export const dynamic = "force-dynamic";
 
 const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
   preload: true,
-  display: 'swap',
+  display: "swap",
 });
 const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
   preload: true,
-  display: 'swap',
+  display: "swap",
 });
 const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
   preload: true,
-  display: 'swap',
+  display: "swap",
 });
 const instrumentSerif = Instrument_Serif({
-  variable: '--font-instrument-serif',
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   preload: true,
-  display: 'swap',
+  display: "swap",
 });
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getPortfolioContent();
   return {
     ...siteMetadata,
-    title: { default: `${settings.name} - Full Stack Developer`, template: `%s | ${settings.name}` },
+    title: {
+      default: `${settings.name} - Full Stack Developer`,
+      template: `%s | ${settings.name}`,
+    },
     description: settings.tagline,
     authors: [{ name: settings.name }],
     creator: settings.name,
@@ -67,11 +78,15 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} antialiased bg-cream`}
+        className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} bg-cream antialiased`}
       >
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -85,4 +100,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-

@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, Variants } from 'framer-motion';
+import { motion, Variants } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
 
 export const preloaderWords = [
-  'السلام علیکم',
-  'नमस्ते',
-  'Hola',
-  'مرحباً',
-  'په خیر راغلي',
-  'Welcome',
+  "السلام علیکم",
+  "नमस्ते",
+  "Hola",
+  "مرحباً",
+  "په خیر راغلي",
+  "Welcome",
 ];
 
 export const slideUp: Variants = {
   initial: {
     top: 0,
-    backgroundColor: '#141516',
+    backgroundColor: "#141516",
   },
   exit: {
-    top: '-100vh',
-    backgroundColor: 'rgba(20, 21, 22, 0)',
+    top: "-100vh",
+    backgroundColor: "rgba(20, 21, 22, 0)",
     transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 },
   },
 };
@@ -27,13 +27,19 @@ export const slideUp: Variants = {
 const MIN_DISPLAY_MS = 1400;
 const HARD_CAP_MS = 3200;
 
-export default function GlobalPreloader({ onComplete }: { onComplete?: () => void }) {
+export default function GlobalPreloader({
+  onComplete,
+}: {
+  onComplete?: () => void;
+}) {
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [dimension, setDimension] = useState<{ width: number; height: number }>({
-    width: 1920,
-    height: 1080,
-  });
+  const [dimension, setDimension] = useState<{ width: number; height: number }>(
+    {
+      width: 1920,
+      height: 1080,
+    }
+  );
 
   const targetRef = useRef(0);
   const displayedRef = useRef(0);
@@ -52,8 +58,8 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
     const onLoad = () => {
       loadedRef.current = true;
     };
-    if (document.readyState === 'complete') loadedRef.current = true;
-    window.addEventListener('load', onLoad);
+    if (document.readyState === "complete") loadedRef.current = true;
+    window.addEventListener("load", onLoad);
 
     const capTimer = setTimeout(() => {
       fontsResolvedRef.current = true;
@@ -61,7 +67,7 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
     }, HARD_CAP_MS - MIN_DISPLAY_MS);
 
     return () => {
-      window.removeEventListener('load', onLoad);
+      window.removeEventListener("load", onLoad);
       clearTimeout(capTimer);
     };
   }, []);
@@ -74,7 +80,11 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
       let target = Math.min(90, (elapsed / MIN_DISPLAY_MS) * 88);
       if (fontsResolvedRef.current) target = Math.max(target, 55);
       if (loadedRef.current) target = Math.max(target, 80);
-      if (fontsResolvedRef.current && loadedRef.current && elapsed >= MIN_DISPLAY_MS) {
+      if (
+        fontsResolvedRef.current &&
+        loadedRef.current &&
+        elapsed >= MIN_DISPLAY_MS
+      ) {
         target = 100;
       }
 
@@ -86,7 +96,7 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
       if (shown === 100 && !finishedRef.current) {
         finishedRef.current = true;
         try {
-          sessionStorage.setItem('preloader-seen', '1');
+          sessionStorage.setItem("preloader-seen", "1");
         } catch {}
         setTimeout(() => onCompleteRef.current?.(), 220);
         return;
@@ -105,8 +115,8 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
       });
     };
     handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
@@ -116,7 +126,7 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
       () => {
         setIndex((prev) => prev + 1);
       },
-      index === 0 ? 380 : 280,
+      index === 0 ? 380 : 280
     );
     return () => clearTimeout(timeout);
   }, [index]);
@@ -145,28 +155,35 @@ export default function GlobalPreloader({ onComplete }: { onComplete?: () => voi
       variants={slideUp}
       initial="initial"
       exit="exit"
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#141516] cursor-wait text-cream select-none pointer-events-auto"
+      className="text-cream pointer-events-auto fixed inset-0 z-[99999] flex cursor-wait items-center justify-center bg-[#141516] select-none"
     >
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.75, transition: { duration: 1, delay: 0.15 } }}
-        className="flex items-center text-3xl sm:text-4xl md:text-5xl font-display font-medium text-[#f0ede6] z-10"
+        className="font-display z-10 flex items-center text-3xl font-medium text-[#f0ede6] sm:text-4xl md:text-5xl"
       >
         <p className="tracking-wide">{preloaderWords[index]}</p>
       </motion.div>
 
-      <div className="absolute bottom-8 left-8 z-10 flex items-baseline gap-3 font-mono" aria-hidden="true">
-        <span className="text-accent text-sm uppercase tracking-widest">loading</span>
-        <span className="text-[#f0ede6] text-lg tabular-nums">{Math.round(progress)}%</span>
+      <div
+        className="absolute bottom-8 left-8 z-10 flex items-baseline gap-3 font-mono"
+        aria-hidden="true"
+      >
+        <span className="text-accent text-sm tracking-widest uppercase">
+          loading
+        </span>
+        <span className="text-lg text-[#f0ede6] tabular-nums">
+          {Math.round(progress)}%
+        </span>
       </div>
 
       <div
-        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-accent z-10"
+        className="bg-accent absolute bottom-0 left-0 z-10 h-[2px] w-full origin-left"
         style={{ transform: `scaleX(${progress / 100})` }}
         aria-hidden="true"
       />
 
-      <svg className="absolute top-0 -z-10 h-[calc(100%+300px)] w-full pointer-events-none">
+      <svg className="pointer-events-none absolute top-0 -z-10 h-[calc(100%+300px)] w-full">
         <motion.path
           className="fill-[#141516]"
           variants={curve}

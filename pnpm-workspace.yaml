@@ -5,7 +5,7 @@ allowBuilds:
   workerd: true
   bufferutil: true
 minimumReleaseAgeExclude:
-  - '@types/node@26.4.1'
+  - "@types/node@26.4.1"
   - nodemailer@9.1.1
   - eslint-plugin-jsdoc@65.7.5
   - framer-motion@15.0.2

@@ -39,6 +39,7 @@ npm run lint:fix
 ```
 
 **Prettier config** (from `.prettierrc`):
+
 - Single quotes
 - Semicolons
 - Trailing commas

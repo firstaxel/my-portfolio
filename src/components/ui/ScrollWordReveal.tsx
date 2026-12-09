@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import { gsap, useGSAP } from '@/lib/gsap';
-import { useReducedMotion } from '@/lib/useReducedMotion';
+import React, { useRef } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 interface ScrollWordRevealProps {
   text: string;
@@ -34,30 +35,36 @@ const tokenize = (text: string): Token[] => {
 };
 
 const hexToRgba = (hex: string, alpha: number): string => {
-  const h = hex.replace('#', '');
-  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const h = hex.replace("#", "");
+  const full =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   const num = parseInt(full, 16);
   return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
 };
 
 export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
   text,
-  className = '',
+  className = "",
   dimOpacity = 0.22,
-  offset = ['start 0.99', 'end 0.85'],
-  highlightColor = '#f0ede6',
-  dimColor = 'rgba(240, 237, 230, 0.22)',
-  accentColor = '#E07A5F',
+  offset = ["start 0.99", "end 0.85"],
+  highlightColor = "#f0ede6",
+  dimColor = "rgba(240, 237, 230, 0.22)",
+  accentColor = "#E07A5F",
 }) => {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const reduced = useReducedMotion();
 
   const parsePct = (part: string | undefined, fallback: number) => {
-    const v = parseFloat(part ?? '');
+    const v = parseFloat(part ?? "");
     return Number.isFinite(v) ? v * 100 : fallback * 100;
   };
-  const stStart = `top ${parsePct(offset[0]?.split(' ')[1], 0.99)}%`;
-  const stEnd = `bottom ${parsePct(offset[1]?.split(' ')[1], 0.85)}%`;
+  const stStart = `top ${parsePct(offset[0]?.split(" ")[1], 0.99)}%`;
+  const stEnd = `bottom ${parsePct(offset[1]?.split(" ")[1], 0.85)}%`;
 
   const tokens = React.useMemo(() => tokenize(text), [text]);
 
@@ -66,19 +73,21 @@ export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
       if (reduced) return;
       const el = containerRef.current;
       if (!el) return;
-      const wordEls = el.querySelectorAll<HTMLSpanElement>('.swr-word');
+      const wordEls = el.querySelectorAll<HTMLSpanElement>(".swr-word");
       if (!wordEls.length) return;
 
       const isTouch =
-        typeof window !== 'undefined' &&
-        ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768);
+        typeof window !== "undefined" &&
+        ("ontouchstart" in window ||
+          navigator.maxTouchPoints > 0 ||
+          window.innerWidth < 768);
 
       gsap.set(wordEls, {
         opacity: dimOpacity,
         y: isTouch ? 0 : 10,
-        filter: isTouch ? 'none' : 'blur(4px)',
+        filter: isTouch ? "none" : "blur(4px)",
         color: (i: number, target: Element) =>
-          (target as HTMLElement).dataset.accent === 'true'
+          (target as HTMLElement).dataset.accent === "true"
             ? hexToRgba(accentColor, Math.max(dimOpacity, 0.3))
             : dimColor,
       });
@@ -86,10 +95,12 @@ export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
       gsap.to(wordEls, {
         opacity: 1,
         y: 0,
-        filter: isTouch ? 'none' : 'blur(0px)',
+        filter: isTouch ? "none" : "blur(0px)",
         color: (i: number, target: Element) =>
-          (target as HTMLElement).dataset.accent === 'true' ? accentColor : highlightColor,
-        ease: 'none',
+          (target as HTMLElement).dataset.accent === "true"
+            ? accentColor
+            : highlightColor,
+        ease: "none",
         stagger: 0.05,
         scrollTrigger: {
           trigger: el,
@@ -105,10 +116,13 @@ export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
   return (
     <p ref={containerRef} className={`flex flex-wrap ${className}`}>
       {tokens.map((tok, i) => (
-        <span key={`${tok.t}-${i}`} className="relative inline-block mr-[0.28em] my-[0.04em]">
+        <span
+          key={`${tok.t}-${i}`}
+          className="relative my-[0.04em] mr-[0.28em] inline-block"
+        >
           <span
             className={`swr-word inline-block will-change-[transform,filter,opacity] ${
-              tok.accent ? 'serif-accent normal-case text-[1.12em]' : ''
+              tok.accent ? "serif-accent text-[1.12em] normal-case" : ""
             }`}
             data-accent={tok.accent}
           >

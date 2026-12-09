@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import React from 'react';
-import ScrollWordReveal from './ScrollWordReveal';
+import React from "react";
+
+import ScrollWordReveal from "./ScrollWordReveal";
 
 interface AnimateDescriptionProps {
   text: string;
@@ -12,9 +13,9 @@ interface AnimateDescriptionProps {
 
 const AnimateDescription: React.FC<AnimateDescriptionProps> = ({
   text,
-  className = '',
+  className = "",
   dimOpacity = 0.22,
-  offset = ['start 0.95', 'end 0.65'],
+  offset = ["start 0.95", "end 0.65"],
 }) => {
   return (
     <ScrollWordReveal

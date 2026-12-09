@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useEffect, useRef } from 'react';
-import Lenis from 'lenis';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
+import Lenis from "lenis";
+import { createContext, useContext, useEffect, useRef } from "react";
+
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 declare global {
   interface Window {
@@ -14,14 +15,20 @@ const LenisContext = createContext<React.RefObject<Lenis | null> | null>(null);
 
 export const useLenis = () => useContext(LenisContext);
 
-export default function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+export default function SmoothScrollProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const lenisRef = useRef<Lenis | null>(null);
   const aliveRef = useRef<boolean>(false);
 
   useEffect(() => {
     const isTouch =
-      typeof window !== 'undefined' &&
-      ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768);
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window ||
+        navigator.maxTouchPoints > 0 ||
+        window.innerWidth < 768);
 
     if (isTouch) {
       aliveRef.current = true;
@@ -45,7 +52,7 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     window.__lenis = lenis;
     aliveRef.current = true;
 
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on("scroll", ScrollTrigger.update);
 
     function raf(time: number) {
       if (!aliveRef.current) return;
@@ -65,20 +72,22 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     const onLoad = () => {
       if (aliveRef.current) ScrollTrigger.refresh();
     };
-    if (document.readyState !== 'complete') {
-      window.addEventListener('load', onLoad);
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", onLoad);
     }
 
     return () => {
       aliveRef.current = false;
-      lenis.off('scroll', ScrollTrigger.update);
+      lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(raf);
       delete window.__lenis;
       lenis.destroy();
       clearTimeout(refreshTimer);
-      window.removeEventListener('load', onLoad);
+      window.removeEventListener("load", onLoad);
     };
   }, []);
 
-  return <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>;
+  return (
+    <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>
+  );
 }

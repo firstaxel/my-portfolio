@@ -1,12 +1,13 @@
-'use client';
+"use client";
 
-import React, { useRef, startTransition, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { TransitionRouter } from 'next-transition-router';
-import { useLenis } from '@/components/providers/SmoothScrollProvider';
-import Lenis from 'lenis';
-import { safeSessionStorage } from '@/utils/storage';
+import Lenis from "lenis";
+import { TransitionRouter } from "next-transition-router";
+import { usePathname } from "next/navigation";
+import React, { useRef, startTransition, useEffect } from "react";
+
+import { useLenis } from "@/components/providers/SmoothScrollProvider";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { safeSessionStorage } from "@/utils/storage";
 
 declare global {
   interface Window {
@@ -16,7 +17,10 @@ declare global {
 
 let _isCurtainCovering = false;
 
-function restoreScroll(target: number, lenisInst: React.RefObject<Lenis | null> | null | any) {
+function restoreScroll(
+  target: number,
+  lenisInst: React.RefObject<Lenis | null> | null | any
+) {
   const lenisObj = lenisInst?.current || window.__lenis;
   if (lenisObj) {
     lenisObj.scrollTo(target, { immediate: true });
@@ -70,15 +74,15 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   }, [lenis]);
 
   useEffect(() => {
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
     }
   }, []);
 
   useEffect(() => {
-    if (pathname && pathname.startsWith('/projects/')) {
+    if (pathname && pathname.startsWith("/projects/")) {
       if (!history.state || history.state.isDummy !== true) {
-        history.pushState({ isDummy: true }, '', window.location.href);
+        history.pushState({ isDummy: true }, "", window.location.href);
       }
     }
   }, [pathname]);
@@ -90,10 +94,20 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       if (lenisInst?.current) lenisInst.current.stop();
 
       const tl = gsap.timeline({
-        onComplete: () => { history.back(); },
+        onComplete: () => {
+          history.back();
+        },
       });
-      tl.fromTo(firstLayer.current, { y: '100%' }, { y: '0%', duration: 0.45, ease: 'circ.inOut' })
-        .fromTo(secondLayer.current, { y: '100%' }, { y: '0%', duration: 0.45, ease: 'circ.inOut' }, '<50%');
+      tl.fromTo(
+        firstLayer.current,
+        { y: "100%" },
+        { y: "0%", duration: 0.45, ease: "circ.inOut" }
+      ).fromTo(
+        secondLayer.current,
+        { y: "100%" },
+        { y: "0%", duration: 0.45, ease: "circ.inOut" },
+        "<50%"
+      );
     };
 
     const playCurtainOut = (target: number) => {
@@ -115,7 +129,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
       const tl = gsap.timeline({
         onComplete: () => {
-          if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
+          if (window.__lenis)
+            window.__lenis.scrollTo(target, { immediate: true });
           document.documentElement.scrollTop = target;
           document.body.scrollTop = target;
           setTimeout(() => {
@@ -125,36 +140,44 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         },
       });
 
-      tl.fromTo(secondLayer.current, { y: '0%' }, { y: '-100%', duration: 0.45, ease: 'circ.inOut' })
-        .fromTo(firstLayer.current, { y: '0%' }, { y: '-100%', duration: 0.45, ease: 'circ.inOut' }, '<50%');
+      tl.fromTo(
+        secondLayer.current,
+        { y: "0%" },
+        { y: "-100%", duration: 0.45, ease: "circ.inOut" }
+      ).fromTo(
+        firstLayer.current,
+        { y: "0%" },
+        { y: "-100%", duration: 0.45, ease: "circ.inOut" },
+        "<50%"
+      );
     };
 
     const handlePopState = (event: PopStateEvent) => {
       const path = window.location.pathname;
-      const isProjectPage = path.startsWith('/projects/');
+      const isProjectPage = path.startsWith("/projects/");
 
       if (isProjectPage && (!event.state || event.state.isDummy !== true)) {
         playCurtainIn();
         return;
       }
 
-      if ((path === '/' || path === '') && _isCurtainCovering) {
-        const savedScroll = safeSessionStorage.getItem('projects-scroll');
+      if ((path === "/" || path === "") && _isCurtainCovering) {
+        const savedScroll = safeSessionStorage.getItem("projects-scroll");
         const target = savedScroll ? parseInt(savedScroll, 10) : 0;
         playCurtainOut(target);
         return;
       }
 
-      if (path === '/' || path === '') {
-        const savedScroll = safeSessionStorage.getItem('projects-scroll');
+      if (path === "/" || path === "") {
+        const savedScroll = safeSessionStorage.getItem("projects-scroll");
         if (savedScroll) {
           restoreScroll(parseInt(savedScroll, 10), lenisRef.current);
         }
       }
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   return (
@@ -162,30 +185,37 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       auto={true}
       leave={(next: () => void, _from: string, to: string) => {
         if (lenis?.current) lenis.current.stop();
-        const isGoingToProject = to.startsWith('/projects/');
-        const savedScroll = safeSessionStorage.getItem('projects-scroll');
-        const isReturningHome = (to === '/' || to === '') && savedScroll && !isGoingToProject;
-        if (isGoingToProject) safeSessionStorage.setItem('navigating-to-project', 'true');
-        scrollTargetRef.current = isReturningHome ? parseInt(savedScroll, 10) : 0;
+        const isGoingToProject = to.startsWith("/projects/");
+        const savedScroll = safeSessionStorage.getItem("projects-scroll");
+        const isReturningHome =
+          (to === "/" || to === "") && savedScroll && !isGoingToProject;
+        if (isGoingToProject)
+          safeSessionStorage.setItem("navigating-to-project", "true");
+        scrollTargetRef.current = isReturningHome
+          ? parseInt(savedScroll, 10)
+          : 0;
 
         const tl = gsap
           .timeline({ onComplete: next })
           .fromTo(
             firstLayer.current,
-            { y: '100%' },
-            { y: '0%', duration: 0.5, ease: 'circ.inOut' }
+            { y: "100%" },
+            { y: "0%", duration: 0.5, ease: "circ.inOut" }
           )
           .fromTo(
             secondLayer.current,
-            { y: '100%' },
-            { y: '0%', duration: 0.5, ease: 'circ.inOut' },
-            '<50%'
+            { y: "100%" },
+            { y: "0%", duration: 0.5, ease: "circ.inOut" },
+            "<50%"
           );
 
         tl.add(() => {
           document.documentElement.scrollTop = scrollTargetRef.current;
           document.body.scrollTop = scrollTargetRef.current;
-          if (window.__lenis) window.__lenis.scrollTo(scrollTargetRef.current, { immediate: true });
+          if (window.__lenis)
+            window.__lenis.scrollTo(scrollTargetRef.current, {
+              immediate: true,
+            });
         }, 0.5);
 
         return () => {
@@ -211,7 +241,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           .timeline({
             onComplete: () => {
               const target = scrollTargetRef.current;
-              if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
+              if (window.__lenis)
+                window.__lenis.scrollTo(target, { immediate: true });
               document.documentElement.scrollTop = target;
               document.body.scrollTop = target;
               setTimeout(() => {
@@ -222,34 +253,42 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           })
           .fromTo(
             secondLayer.current,
-            { y: '0%' },
-            { y: '-100%', duration: 0.5, ease: 'circ.inOut' }
+            { y: "0%" },
+            { y: "-100%", duration: 0.5, ease: "circ.inOut" }
           )
           .fromTo(
             firstLayer.current,
-            { y: '0%' },
-            { y: '-100%', duration: 0.5, ease: 'circ.inOut' },
-            '<50%'
+            { y: "0%" },
+            { y: "-100%", duration: 0.5, ease: "circ.inOut" },
+            "<50%"
           )
-          .call(() => {
-            requestAnimationFrame(() => {
-              startTransition(next);
-            });
-          }, undefined, '<50%');
+          .call(
+            () => {
+              requestAnimationFrame(() => {
+                startTransition(next);
+              });
+            },
+            undefined,
+            "<50%"
+          );
 
         tl.add(() => {
-          const isNavigatingToProject = safeSessionStorage.getItem('navigating-to-project') === 'true';
-          const savedScroll = safeSessionStorage.getItem('projects-scroll');
+          const isNavigatingToProject =
+            safeSessionStorage.getItem("navigating-to-project") === "true";
+          const savedScroll = safeSessionStorage.getItem("projects-scroll");
           if (!isNavigatingToProject && savedScroll) {
             scrollTargetRef.current = parseInt(savedScroll, 10);
-            safeSessionStorage.removeItem('projects-scroll');
+            safeSessionStorage.removeItem("projects-scroll");
           } else {
             scrollTargetRef.current = 0;
           }
-          safeSessionStorage.removeItem('navigating-to-project');
+          safeSessionStorage.removeItem("navigating-to-project");
           document.documentElement.scrollTop = scrollTargetRef.current;
           document.body.scrollTop = scrollTargetRef.current;
-          if (window.__lenis) window.__lenis.scrollTo(scrollTargetRef.current, { immediate: true });
+          if (window.__lenis)
+            window.__lenis.scrollTo(scrollTargetRef.current, {
+              immediate: true,
+            });
           scrollLockActive = true;
           requestAnimationFrame(runScrollLock);
         }, 0);
@@ -264,13 +303,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
       <div
         ref={firstLayer}
-        className="fixed inset-0 z-[9994] translate-y-full bg-accent pointer-events-none"
-        style={{ willChange: 'transform' }}
+        className="bg-accent pointer-events-none fixed inset-0 z-[9994] translate-y-full"
+        style={{ willChange: "transform" }}
       />
       <div
         ref={secondLayer}
-        className="fixed inset-0 z-[9995] translate-y-full bg-ink pointer-events-none"
-        style={{ willChange: 'transform' }}
+        className="bg-ink pointer-events-none fixed inset-0 z-[9995] translate-y-full"
+        style={{ willChange: "transform" }}
       />
     </TransitionRouter>
   );

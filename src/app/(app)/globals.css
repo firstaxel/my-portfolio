@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme inline {
   --font-display: var(--font-space-grotesk), sans-serif;
@@ -16,11 +16,11 @@
   /* Rhythm */
   --spacing-section: clamp(6rem, 12vw, 11rem);
 
-  --color-cream: #E8E4DE;
-  --color-ink: #0F0E0C;
-  --color-accent: #C45D3E;
-  --color-accent-light: #E07A5F;
-  --color-accent-muted: #D4956B;
+  --color-cream: #e8e4de;
+  --color-ink: #0f0e0c;
+  --color-accent: #c45d3e;
+  --color-accent-light: #e07a5f;
+  --color-accent-muted: #d4956b;
   --color-warm: #6b645c;
   --color-muted: #b0ada8;
   --color-light: #d1d1c7;
@@ -89,7 +89,7 @@ body {
 }
 
 ::selection {
-  background: #C45D3E;
+  background: #c45d3e;
   color: #ffffff;
 }
 
@@ -100,7 +100,7 @@ body {
 }
 
 .bg-primary {
-  background-color: #E07A5F;
+  background-color: #e07a5f;
 }
 .bg-foreground {
   background-color: #24231f;
@@ -167,13 +167,21 @@ body {
 }
 
 @keyframes marquee-left {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @keyframes marquee-right {
-  0% { transform: translate3d(-50%, 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .scroll-progress-bar {
@@ -184,8 +192,13 @@ body {
 }
 
 @keyframes arrowPulse {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(6px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
 }
 .arrow-pulse {
   animation: arrowPulse 1.5s ease-in-out infinite;
@@ -196,7 +209,7 @@ body {
 }
 .marquee-row::before,
 .marquee-row::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
@@ -207,20 +220,20 @@ body {
 
 .marquee-row-light::before {
   left: 0;
-  background: linear-gradient(to right, #E8E4DE, transparent);
+  background: linear-gradient(to right, #e8e4de, transparent);
 }
 .marquee-row-light::after {
   right: 0;
-  background: linear-gradient(to left, #E8E4DE, transparent);
+  background: linear-gradient(to left, #e8e4de, transparent);
 }
 
 .marquee-row-dark::before {
   left: 0;
-  background: linear-gradient(to right, #0F0E0C, transparent);
+  background: linear-gradient(to right, #0f0e0c, transparent);
 }
 .marquee-row-dark::after {
   right: 0;
-  background: linear-gradient(to left, #0F0E0C, transparent);
+  background: linear-gradient(to left, #0f0e0c, transparent);
 }
 
 @media (pointer: fine) {
@@ -285,8 +298,12 @@ html::-webkit-scrollbar {
 }
 
 @keyframes stamp-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 .stamp-disc {
   animation: stamp-spin 14s linear infinite;

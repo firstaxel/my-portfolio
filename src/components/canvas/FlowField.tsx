@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 interface Particle {
   x: number;
@@ -21,11 +21,15 @@ export default function FlowField() {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
 
     let width = 0;
     let height = 0;
@@ -77,7 +81,7 @@ export default function FlowField() {
       });
 
       // Fresh ink base
-      ctx.fillStyle = '#0d0d0c';
+      ctx.fillStyle = "#0d0d0c";
       ctx.fillRect(0, 0, width, height);
       if (reduced) renderStatic();
     };
@@ -110,7 +114,10 @@ export default function FlowField() {
 
       if (
         p.life > p.maxLife ||
-        p.x < -20 || p.x > width + 20 || p.y < -20 || p.y > height + 20
+        p.x < -20 ||
+        p.x > width + 20 ||
+        p.y < -20 ||
+        p.y > height + 20
       ) {
         Object.assign(p, spawn());
         p.px = p.x;
@@ -122,7 +129,7 @@ export default function FlowField() {
 
     const drawFrame = () => {
       // Silk-trail fade
-      ctx.fillStyle = 'rgba(13, 13, 12, 0.045)';
+      ctx.fillStyle = "rgba(13, 13, 12, 0.045)";
       ctx.fillRect(0, 0, width, height);
 
       ctx.lineWidth = 1.15;
@@ -153,7 +160,10 @@ export default function FlowField() {
     };
 
     const animate = () => {
-      if (!visible) { rafId = null; return; }
+      if (!visible) {
+        rafId = null;
+        return;
+      }
       drawFrame();
       rafId = requestAnimationFrame(animate);
     };
@@ -178,14 +188,17 @@ export default function FlowField() {
           mouse.x = e.clientX - rect.left;
           mouse.y = e.clientY - rect.top;
         };
-        const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
-        container.addEventListener('mousemove', onMove);
-        container.addEventListener('mouseleave', onLeave);
+        const onLeave = () => {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        };
+        container.addEventListener("mousemove", onMove);
+        container.addEventListener("mouseleave", onLeave);
         return () => {
           observer.disconnect();
           resizeObserver.disconnect();
-          container.removeEventListener('mousemove', onMove);
-          container.removeEventListener('mouseleave', onLeave);
+          container.removeEventListener("mousemove", onMove);
+          container.removeEventListener("mouseleave", onLeave);
           if (rafId !== null) cancelAnimationFrame(rafId);
         };
       }
@@ -200,9 +213,12 @@ export default function FlowField() {
   }, []);
 
   return (
-      <div ref={containerRef} className="absolute inset-0 overflow-hidden bg-[#0d0d0c]">
-        <canvas ref={canvasRef} className="w-full h-full" aria-hidden="true" />
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-      </div>
+    <div
+      ref={containerRef}
+      className="absolute inset-0 overflow-hidden bg-[#0d0d0c]"
+    >
+      <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
+      <div className="from-ink/60 pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
+    </div>
   );
 }

@@ -1,62 +1,61 @@
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const siteMetadata: Metadata = {
   title: {
-    default: 'Olasubomi Olubisi - Full Stack Developer',
-    template: '%s | Olasubomi Olubisi',
+    default: "Olasubomi Olubisi - Full Stack Developer",
+    template: "%s | Olasubomi Olubisi",
   },
   description:
-    'Web developer specializing in React, Next.js, and Full Stack development. Building fast, scalable, and user-focused web applications.',
+    "Web developer specializing in React, Next.js, and Full Stack development. Building fast, scalable, and user-focused web applications.",
   keywords: [
-    'Olasubomi Olubisi',
-    'Web Developer',
-    'Frontend Developer',
-    'Full Stack Developer',
-    'Next.js',
-    'React',
-    'JavaScript',
-    'MERN Stack',
-    'Portfolio',
+    "Olasubomi Olubisi",
+    "Web Developer",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "Next.js",
+    "React",
+    "JavaScript",
+    "MERN Stack",
+    "Portfolio",
   ],
   authors: [
     {
-      name: 'Olasubomi Olubisi Khan',
+      name: "Olasubomi Olubisi Khan",
     },
   ],
-  creator: 'Olasubomi Olubisi',
-  metadataBase: new URL('https://olasubomi.is-a.dev'),
+  creator: "Olasubomi Olubisi",
+  metadataBase: new URL("https://olasubomi.is-a.dev"),
   alternates: {
-    canonical: './',
+    canonical: "./",
   },
   icons: {
-    icon: '/logo.webp',
+    icon: "/logo.webp",
   },
   openGraph: {
-    title: 'Olasubomi Olubisi - Full Stack Developer',
+    title: "Olasubomi Olubisi - Full Stack Developer",
     description:
-      'Portfolio of Olasubomi Olubisi, Full Stack Developer specializing in MERN stack, Next.js, and polished web experiences.',
-    url: 'https://olasubomi.is-a.dev',
-    siteName: 'Olasubomi Olubisi Portfolio',
+      "Portfolio of Olasubomi Olubisi, Full Stack Developer specializing in MERN stack, Next.js, and polished web experiences.",
+    url: "https://olasubomi.is-a.dev",
+    siteName: "Olasubomi Olubisi Portfolio",
     images: [
       {
-        url: '/og-image.png',
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: 'Olasubomi Olubisi - Full Stack Developer',
+        alt: "Olasubomi Olubisi - Full Stack Developer",
       },
     ],
-    type: 'website',
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Olasubomi Olubisi - Full Stack Developer',
+    card: "summary_large_image",
+    title: "Olasubomi Olubisi - Full Stack Developer",
     description:
-      'Portfolio of Olasubomi Olubisi, Full Stack Developer specializing in MERN stack, Next.js, and polished web experiences.',
-    images: ['/og-image.png'],
+      "Portfolio of Olasubomi Olubisi, Full Stack Developer specializing in MERN stack, Next.js, and polished web experiences.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
 };
-

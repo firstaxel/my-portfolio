@@ -1,36 +1,41 @@
 /* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. MODIFY AT YOUR OWN RISK. */
-import config from '@payload-config'
-import '@payloadcms/next/css'
-import type { ServerFunctionClient } from 'payload'
+import config from "@payload-config";
+import "@payloadcms/next/css";
 import {
   generatePayloadViewport,
   handleServerFunctions,
   RootLayout,
-} from '@payloadcms/next/layouts'
-import React from 'react'
+} from "@payloadcms/next/layouts";
+import type { ServerFunctionClient } from "payload";
+import React from "react";
 
-import { importMap } from './admin/importMap.js'
-import './custom.css'
+import { importMap } from "./admin/importMap.js";
 
-export const generateViewport = generatePayloadViewport
+import "./custom.css";
+
+export const generateViewport = generatePayloadViewport;
 
 type Args = {
-  children: React.ReactNode
-}
+  children: React.ReactNode;
+};
 
 const serverFunction: ServerFunctionClient = async function (args) {
-  'use server'
+  "use server";
   return handleServerFunctions({
     ...args,
     config,
     importMap,
-  })
-}
+  });
+};
 
 const Layout = ({ children }: Args) => (
-  <RootLayout config={config} importMap={importMap} serverFunction={serverFunction}>
+  <RootLayout
+    config={config}
+    importMap={importMap}
+    serverFunction={serverFunction}
+  >
     {children}
   </RootLayout>
-)
+);
 
-export default Layout
+export default Layout;
