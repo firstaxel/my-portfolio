@@ -115,4 +115,6 @@ export const PortfolioSettings: GlobalConfig = {
       fields: [{ name: "text", type: "text", required: true }],
     },
   ],
+  versions: false,
+  authorship: false,
 };

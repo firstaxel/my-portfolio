@@ -19,4 +19,6 @@ export const Media: CollectionConfig = {
     createTagField({ relationTo: "tags" }),
   ],
   upload: true,
+  versions: false,
+  authorship: false,
 };

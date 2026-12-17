@@ -18,6 +18,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "_uuid": {
+          "name": "_uuid",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
         "id": {
           "name": "id",
           "type": "varchar",

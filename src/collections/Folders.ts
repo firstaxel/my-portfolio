@@ -19,4 +19,6 @@ export const Folders: CollectionConfig = {
       required: true,
     },
   ],
+  versions: false,
+  authorship: false,
 };

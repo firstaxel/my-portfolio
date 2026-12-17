@@ -11,6 +11,7 @@ try {
   const settings = await payload.findGlobal({
     slug: "portfolio-settings",
     depth: 0,
+    overrideAccess: true,
   });
 
   if (!settings.identity?.name) {
@@ -70,6 +71,7 @@ try {
       draft: true,
       depth: 0,
       where: { slug: { equals: project.slug } },
+      overrideAccess: true,
     });
 
     if (existing.totalDocs > 0) continue;

@@ -125,13 +125,14 @@ export async function getPortfolioContent(): Promise<{
   try {
     const payload = (await getPayload({ config })) as any;
     const [settings, result] = await Promise.all([
-      payload.findGlobal({ slug: "portfolio-settings", depth: 1 }),
+      payload.findGlobal({ slug: "portfolio-settings", depth: 1, overrideAccess: true }),
       payload.find({
         collection: "projects",
         draft: false,
         depth: 1,
         limit: 100,
         sort: "order",
+        overrideAccess: true,
       }),
     ]);
     return {
@@ -155,6 +156,7 @@ export async function getPortfolioProject(
       depth: 1,
       limit: 1,
       where: { slug: { equals: slug } },
+      overrideAccess: true,
     });
     return result.docs[0] ? projectFromDoc(result.docs[0]) : undefined;
   } catch (error) {

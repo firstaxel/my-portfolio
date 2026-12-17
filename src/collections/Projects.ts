@@ -74,4 +74,5 @@ export const Projects: CollectionConfig = {
     { name: "github", type: "text" },
     { name: "liveUrl", type: "text" },
   ],
+  authorship: false,
 };

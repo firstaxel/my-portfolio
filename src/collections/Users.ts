@@ -11,4 +11,5 @@ export const Users: CollectionConfig = {
     // Add more fields as needed
   ],
   versions: false,
+  authorship: false,
 };

@@ -19,4 +19,6 @@ export const Tags: CollectionConfig = {
       required: true,
     },
   ],
+  versions: false,
+  authorship: false,
 };
