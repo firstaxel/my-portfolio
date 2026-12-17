@@ -10,7 +10,7 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "format": "prettier --write .",
-    "payload:seed": "payload run src/seed.ts",
+    "payload:seed": "payload migrate && payload run src/seed.ts",
     "payload:types": "payload generate:types",
     "check": "ultracite check",
     "fix": "ultracite fix",
